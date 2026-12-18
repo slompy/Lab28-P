@@ -160,6 +160,17 @@ Console.WriteLine();
 PrintSearchResult("Линейный поиск в исходном массиве", originalLinearIndex);
 PrintSearchResult("Линейный поиск в отсортированном массиве", sortedLinearIndex);
 PrintSearchResult("Двоичный поиск в отсортированном массиве", sortedBinaryIndex);
+Console.WriteLine();
+Console.WriteLine("Самостоятельное задание 2");
+
+int linearIndexChecks = LinearSearchWithChecks(bubbleSorted, target, out int linearChecks);
+int binaryIndexChecks = BinarySearchFirstWithChecks(bubbleSorted, target, out int binaryChecks);
+
+PrintSearchResult("Линейный поиск в отсортированном массиве", linearIndexChecks);
+Console.WriteLine($"Проверено позиций (линейный): {linearChecks}");
+
+PrintSearchResult("Двоичный поиск в отсортированном массиве", binaryIndexChecks);
+Console.WriteLine($"Проверено позиций (двоичный): {binaryChecks}");
 
 int ReadIntInRange(string prompt, int min, int max)
 {
@@ -284,4 +295,50 @@ void SelectionSort(int[] numbers)
         numbers[i] = numbers[minIndex];
         numbers[minIndex] = temp;
     }
+}
+
+int LinearSearchWithChecks(int[] numbers, int target, out int checks)
+{
+    checks = 0;
+
+    for (int i = 0; i < numbers.Length; i++)
+    {
+        checks++;
+        if (numbers[i] == target)
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+int BinarySearchFirstWithChecks(int[] numbers, int target, out int checks)
+{
+    checks = 0;
+    int left = 0;
+    int right = numbers.Length - 1;
+    int result = -1;
+
+    while (left <= right)
+    {
+        checks++;
+        int middle = left + (right - left) / 2;
+
+        if (numbers[middle] == target)
+        {
+            result = middle;
+            right = middle - 1;
+        }
+        else if (numbers[middle] < target)
+        {
+            left = middle + 1;
+        }
+        else
+        {
+            right = middle - 1;
+        }
+    }
+
+    return result;
 }
